@@ -185,4 +185,21 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 @media (max-width:640px){.shots{grid-template-columns:1fr}.plans,.g4,.g2,.steps,.req{grid-template-columns:1fr}.hero{padding:32px 0 24px}.wrap{padding:0 18px}section.s{padding:40px 0}.cta .btn{width:100%}.price{font-size:38px}.brand{font-size:16px}.brand svg{width:32px;height:32px}.hdr .wrap{column-gap:12px}}
 @media (max-width:560px){.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}.cmp caption{display:block}.cmp tr{padding:10px 18px 12px;border-top:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:3px 0}.cmp tbody th{font-size:16px;padding-bottom:4px}.cmp td{display:flex;justify-content:space-between;gap:12px;color:var(--ink-2);font-size:14.5px}.cmp td::before{content:attr(data-label);color:var(--ink-2)}.cmp td b,.cmp td{color:var(--ink)}.cmp td::before{color:var(--ink-2)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+/* support widget: round button in the corner, opens a card with the contacts (no script) */
+.sup{position:fixed;right:24px;bottom:96px;z-index:30;background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+.sup>summary{width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));box-shadow:0 12px 28px rgba(76,111,255,.45);transition:transform .15s}
+.sup>summary:hover{transform:scale(1.06)}
+.sup>summary svg{width:28px;height:28px}
+.sup>summary::after{inset:0;width:auto;height:auto;border:2px solid var(--btn-a);border-radius:50%;transform:none;animation:sup-ring 2.4s ease-out infinite;pointer-events:none}
+.sup[open]>summary::after{display:none}
+@keyframes sup-ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+.sup-card{position:absolute;right:0;bottom:76px;width:300px;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-h)}
+.sup-card h3{font-size:18px}
+.sup-card p{margin:4px 0 10px;padding:0;color:var(--ink-2);font-size:14px}
+.sup-card a{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -6px;border-radius:12px;color:var(--ink)}
+.sup-card a:hover{background:var(--brand-tint);text-decoration:none}
+.sup-card a svg{width:22px;height:22px;flex:none;color:var(--link)}
+.sup-card b{font-weight:650}
+@media (max-width:560px){.sup{right:16px;bottom:84px}.sup-card{width:min(300px,calc(100vw - 32px))}}
+@media (prefers-reduced-motion:reduce){.sup>summary::after{animation:none;display:none}}
 </style></head><body><div class="blobs"></div><main id="main" class="nf"><div class="wrap"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-4-4"/></svg></div><h1 style="font-size:28px">Страница не найдена</h1><p>Такой страницы нет. Вернитесь на главную.</p><a class="btn primary" href="https://flystarone.github.io/1c-edt-mcp/">На главную</a><p lang="en" style="margin-top:28px">There is no such page. Go back to the main page.</p><a class="btn" lang="en" style="margin-top:12px" href="https://flystarone.github.io/1c-edt-mcp/en/">Main page</a></div></div></main></body></html>
