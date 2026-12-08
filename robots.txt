@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flystarone.github.io/1c-edt-mcp/sitemap.xml
