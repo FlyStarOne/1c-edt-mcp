@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installing fly-star.edt-mcp: step-by-step guide</title><meta name="description" content="How to install the fly-star.edt-mcp plugin into 1C:EDT, sign in with Google, connect Claude Code, Cursor or another AI client; a ready prompt that lets an AI do the install itself."><meta name="keywords" content="MCP server for 1C:EDT, 1C:Enterprise Development Tools, Model Context Protocol, AI assistant for 1C development, BSL"><link rel="canonical" href="https://flystarone.github.io/1c-edt-mcp/en/install.html"><link rel="alternate" hreflang="ru" href="https://flystarone.github.io/1c-edt-mcp/install.html"><link rel="alternate" hreflang="en" href="https://flystarone.github.io/1c-edt-mcp/en/install.html"><link rel="alternate" hreflang="x-default" href="https://flystarone.github.io/1c-edt-mcp/install.html"><meta name="theme-color" content="#4C6FFF"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="fly-star.edt-mcp"><meta property="og:title" content="Installing fly-star.edt-mcp: step-by-step guide"><meta property="og:description" content="How to install the fly-star.edt-mcp plugin into 1C:EDT, sign in with Google, connect Claude Code, Cursor or another AI client; a ready prompt that lets an AI do the install itself."><meta property="og:url" content="https://flystarone.github.io/1c-edt-mcp/en/install.html"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:image" content="https://flystarone.github.io/1c-edt-mcp/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Installing fly-star.edt-mcp: step-by-step guide"><meta name="twitter:description" content="How to install the fly-star.edt-mcp plugin into 1C:EDT, sign in with Google, connect Claude Code, Cursor or another AI client; a ready prompt that lets an AI do the install itself."><meta name="twitter:image" content="https://flystarone.github.io/1c-edt-mcp/assets/og.png"><style>:root{--bg:#F4F6FB;--surface:#FFFFFF;--surface-2:#F8FAFF;--ink:#0F172A;--ink-2:#5B6478;--line:rgba(15,23,42,.08);--brand:#4C6FFF;--brand-2:#7A5CFF;--brand-tint:#EEF2FF;--gold:#FFB020;--gold-tint:#FFF4DB;--gold-ink:#8A5A00;--ok:#0E9F5F;--ok-tint:#E7F8F0;--shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px rgba(15,23,42,.08);--shadow-h:0 2px 4px rgba(15,23,42,.06),0 20px 44px rgba(76,111,255,.18);--border:transparent;--link:#3A56E0;--btn-a:#4466F7;--btn-b:#7A5CFF;--hdr:rgba(244,246,251,.78);color-scheme:light dark}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1020;--surface:#151B2E;--surface-2:#1B2238;--ink:#E8ECF6;--ink-2:#9AA4BC;--line:rgba(255,255,255,.09);--brand:#6E8BFF;--brand-2:#9A82FF;--brand-tint:#1E2647;--gold:#FFC24D;--gold-tint:#3A2E12;--gold-ink:#FFCB66;--ok:#3DD68C;--ok-tint:#12301F;--shadow:none;--shadow-h:none;--border:rgba(255,255,255,.09);--link:#8FA6FF;--btn-a:#4466F7;--btn-b:#7A5CFF;--hdr:rgba(11,16,32,.78);}}:root[data-theme="dark"]{--bg:#0B1020;--surface:#151B2E;--surface-2:#1B2238;--ink:#E8ECF6;--ink-2:#9AA4BC;--line:rgba(255,255,255,.09);--brand:#6E8BFF;--brand-2:#9A82FF;--brand-tint:#1E2647;--gold:#FFC24D;--gold-tint:#3A2E12;--gold-ink:#FFCB66;--ok:#3DD68C;--ok-tint:#12301F;--shadow:none;--shadow-h:none;--border:rgba(255,255,255,.09);--link:#8FA6FF;--btn-a:#4466F7;--btn-b:#7A5CFF;--hdr:rgba(11,16,32,.78);}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{--hh:68px}
+[id]{scroll-margin-top:calc(var(--hh) + 24px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;position:relative;overflow-x:hidden}
+.blobs{position:absolute;inset:0 0 auto 0;height:760px;pointer-events:none;z-index:0;background:radial-gradient(560px 380px at 8% 6%,rgba(76,111,255,.17),transparent 70%),radial-gradient(520px 360px at 94% 0,rgba(122,92,255,.15),transparent 70%)}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(76,111,255,.45);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:8px;background:var(--surface);padding:8px 12px;border-radius:10px;z-index:9}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:650}
+h3{font-size:18px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+p{margin:0}
+code,.tn{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace}
+code{font-size:.9em;background:var(--brand-tint);color:var(--ink);padding:1px 6px;border-radius:6px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:var(--hdr)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand b{color:var(--link);font-weight:700}
+.brand svg{width:36px;height:36px;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--ink-2);font-weight:550;font-size:15px;padding:8px 12px;border-radius:10px}
+.nav a:hover{background:var(--brand-tint);color:var(--ink);text-decoration:none}
+.lang{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.lang a,.lang span{font-size:13px;font-weight:650;padding:5px 12px;border-radius:999px;color:var(--ink-2)}
+.lang a:hover{text-decoration:none;color:var(--ink)}
+.lang [aria-current]{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow-h)}
+.btn.primary{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;border-color:transparent}
+.btn.ghost{background:var(--brand-tint);color:var(--link);border-color:transparent}
+.btn.soon,.btn.soon:hover{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);cursor:default;transform:none;box-shadow:none;text-decoration:none;user-select:none}
+.soon-note{margin:-8px 0 24px;text-align:center;font-size:15px;font-weight:600;color:var(--ink-2)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:60px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:13px;font-weight:650;padding:5px 12px;background:var(--brand-tint);color:var(--link)}
+.badge.gold{background:var(--gold-tint);color:var(--gold-ink)}
+.hero h1{margin:16px 0 16px}
+.lead{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:0;list-style:none;color:var(--ink-2);font-size:14px;font-weight:550}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.art{width:100%;height:auto;display:block;overflow:visible}
+.art .card{fill:var(--surface);stroke:var(--line);stroke-width:1;filter:drop-shadow(0 12px 24px rgba(15,23,42,.10))}
+.art .tint{fill:var(--brand-tint)}
+.art .dim{fill:var(--ink-2);opacity:.28}
+.art .brandline{fill:var(--brand);opacity:.75}
+.art .txt{fill:var(--ink);font:600 15px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.art .txt2{fill:var(--ink-2);font:500 13px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.art .wh{fill:#fff;font:600 15px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.art .link{fill:none;stroke:var(--brand);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;opacity:.7}
+
+/* sections */
+section.s{padding:56px 0}
+.head{margin-bottom:32px;max-width:760px}
+.head p{color:var(--ink-2);margin-top:8px;font-size:17px}
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px 26px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadow-h)}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--brand-tint);color:var(--link);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:22px;height:22px}
+.card p{color:var(--ink-2);margin-top:8px;font-size:15px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font-family:"Cascadia Mono","Cascadia Code",Consolas,Menlo,monospace;font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink)}
+.card h3 .cnt{display:block;margin:2px 0 0}
+.more{display:inline-flex;margin-top:16px;font-weight:600;font-size:14px}
+.cnt{color:var(--ink-2);font-weight:550;font-size:13px;margin-left:6px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px 26px;box-shadow:var(--shadow);position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font-weight:700;margin-bottom:14px}
+.steps p{color:var(--ink-2);font-size:15px;margin-top:8px}
+.steps .btn{margin-top:16px;height:40px;padding:0 18px;font-size:14px}
+
+/* new */
+.newsec{background:linear-gradient(180deg,var(--gold-tint),transparent 85%)}
+.newsec .head h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:12px;vertical-align:middle}
+.newsec .prev{color:var(--ink-2);font-size:15px;margin-top:20px}
+.newtag{font-size:11.5px;font-weight:650;border-radius:999px;padding:2px 9px;background:var(--gold);color:#3A2A00}
+.new{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px;list-style:none;padding:0;margin:0}
+.new li{display:flex;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.new .tick,.tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok-tint);color:var(--ok);display:grid;place-items:center;margin-top:2px}
+.tick svg{width:15px;height:15px}
+.new b{display:block;font-weight:650}
+.new span.d{display:block;color:var(--ink-2);font-size:15px;line-height:1.5;margin-top:2px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch;padding-top:14px}
+.plan{position:relative;display:flex;flex-direction:column;padding:28px 24px 24px}
+.plan.best{padding:27px 23px 23px;border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--brand),var(--brand-2)) border-box;box-shadow:var(--shadow-h)}
+.plan .pill{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;border-radius:999px;font-size:12px;font-weight:650;padding:5px 14px}
+.plan h3{font-size:20px}
+.disc{align-self:flex-start;margin-top:12px;background:var(--gold-tint);color:var(--gold-ink);border-radius:999px;font-size:12.5px;font-weight:650;padding:4px 11px}
+.price{font-size:42px;line-height:1.1;font-weight:750;letter-spacing:-.02em;margin-top:18px;font-variant-numeric:tabular-nums}
+.was{color:var(--ink-2);font-size:14px;margin-top:6px;min-height:22px}
+.was s{margin-right:6px}
+.pm{margin-top:14px;font-size:14px;color:var(--ink);font-weight:600;min-height:44px}
+.pm span{display:block;color:var(--ink-2);font-weight:500}
+.ren{margin-top:10px;font-size:13.5px;color:var(--ink-2);padding-top:14px;border-top:1px solid var(--line);flex:1}
+.plan .btn{margin-top:18px;width:100%}
+.save{margin-top:8px;font-size:13.5px;font-weight:650;color:var(--link)}
+.save.quiet{color:var(--ink-2);font-weight:500}
+.cmp{margin-top:28px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);overflow-x:auto}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.cmp caption{text-align:left;font-weight:650;font-size:16px;padding:16px 22px 6px}
+.cmp th,.cmp td{text-align:left;padding:12px 22px;border-top:1px solid var(--line)}
+.cmp thead th{font-size:13px;font-weight:600;color:var(--ink-2);border-top:0;padding-top:6px}
+.cmp tbody th{font-weight:650}
+.cmp .dp{display:inline-block;background:var(--gold-tint);color:var(--gold-ink);border-radius:999px;font-size:12px;font-weight:650;padding:2px 9px;margin-left:4px}
+.cmp .fp{white-space:nowrap}
+.cmp tr[data-term="y1"] th{color:var(--link)}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+.shot{margin:0;padding:14px 14px 20px;display:flex;flex-direction:column}
+.shot.wide{grid-column:1/-1}
+.shot .frame{display:block;border-radius:14px;overflow:hidden;background:var(--brand-tint);border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.shot .dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shot .lt.has-dk{display:none}:root:not([data-theme="light"]) .shot .dk{display:block}}
+:root[data-theme="dark"] .shot .lt.has-dk{display:none}
+:root[data-theme="dark"] .shot .dk{display:block}
+.shot figcaption{padding:16px 8px 0}
+.shot h3{font-size:18px}
+.shot p{margin-top:6px;color:var(--ink-2);font-size:15px}
+h3.how{margin-top:32px;font-size:18px}
+.notes{margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;list-style:none;padding:0}
+.notes li{display:flex;gap:12px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.manage{margin-top:20px}
+
+/* requirements, faq */
+.req{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.req .card h3{font-size:16px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:0 22px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:650;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:2px;top:50%;width:9px;height:9px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{color:var(--ink-2);padding:0 0 20px;max-width:68ch}
+.faq{max-width:860px}
+
+/* tools page */
+.tp{padding:48px 0 24px}
+.tp .lead{margin-top:12px}
+.gnav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.gnav a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;color:var(--ink)}
+.gnav a:hover{text-decoration:none;background:var(--brand-tint)}
+.tg{padding:32px 0 8px}
+.tg h2{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.tg h2 .ico{margin:0;width:38px;height:38px;border-radius:12px}
+.tl{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tool{padding:18px 22px}
+.tool .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tn{font-size:15px;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.mode{font-size:11.5px;font-weight:650;border-radius:999px;padding:2px 9px;background:var(--brand-tint);color:var(--link)}
+.mode.write{background:var(--gold-tint);color:var(--gold-ink)}
+.mode.read\+write{background:var(--gold-tint);color:var(--gold-ink)}
+.mode.info,.mode.info\+read{background:var(--ok-tint);color:var(--ok)}
+.tool p{margin-top:8px;font-size:14.5px}
+
+/* footer */
+footer{margin-top:48px;padding:40px 0 48px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px;position:relative;z-index:1}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer p{max-width:62ch}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+.nf{min-height:70vh;display:grid;place-items:center;padding:48px 0}
+.nf .card{max-width:520px;text-align:center;padding:40px}
+.nf .ico{margin:0 auto 20px;width:64px;height:64px;border-radius:50%}
+.nf .btn{margin-top:24px}
+
+@media (max-width:1100px){.plans,.g4,.steps,.req{grid-template-columns:repeat(2,1fr)}.hero .wrap{grid-template-columns:1fr}.art{max-width:520px;margin:0 auto}}
+@media (max-width:860px){:root{--hh:104px}.hdr .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0;row-gap:0;justify-content:space-between}.brand{order:1}.lang{order:2}.nav{order:3;flex:0 0 100%;margin-left:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 0 8px}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}.g3,.new,.notes,.tl{grid-template-columns:1fr}.lang{margin-left:auto}}
+@media (max-width:640px){.shots{grid-template-columns:1fr}.plans,.g4,.g2,.steps,.req{grid-template-columns:1fr}.hero{padding:32px 0 24px}.wrap{padding:0 18px}section.s{padding:40px 0}.cta .btn{width:100%}.price{font-size:38px}.brand{font-size:16px}.brand svg{width:32px;height:32px}.hdr .wrap{column-gap:12px}}
+@media (max-width:560px){.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}.cmp caption{display:block}.cmp tr{padding:10px 18px 12px;border-top:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:3px 0}.cmp tbody th{font-size:16px;padding-bottom:4px}.cmp td{display:flex;justify-content:space-between;gap:12px;color:var(--ink-2);font-size:14.5px}.cmp td::before{content:attr(data-label);color:var(--ink-2)}.cmp td b,.cmp td{color:var(--ink)}.cmp td::before{color:var(--ink-2)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+/* support widget: round button in the corner, opens a card with the contacts (no script) */
+.sup{position:fixed;right:24px;bottom:96px;z-index:30;background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+.sup>summary{width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));box-shadow:0 12px 28px rgba(76,111,255,.45);transition:transform .15s}
+.sup>summary:hover{transform:scale(1.06)}
+.sup>summary svg{width:28px;height:28px}
+.sup>summary::after{inset:0;width:auto;height:auto;border:2px solid var(--btn-a);border-radius:50%;transform:none;animation:sup-ring 2.4s ease-out infinite;pointer-events:none}
+.sup[open]>summary::after{display:none}
+@keyframes sup-ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+.sup-card{position:absolute;right:0;bottom:76px;width:300px;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-h)}
+.sup-card h3{font-size:18px}
+.sup-card p{margin:4px 0 10px;padding:0;color:var(--ink-2);font-size:14px}
+.sup-card a{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -6px;border-radius:12px;color:var(--ink)}
+.sup-card a:hover{background:var(--brand-tint);text-decoration:none}
+.sup-card a svg{width:22px;height:22px;flex:none;color:var(--link)}
+.sup-card b{font-weight:650}
+@media (max-width:560px){.sup{right:16px;bottom:84px}.sup-card{width:min(300px,calc(100vw - 32px))}}
+@media (prefers-reduced-motion:reduce){.sup>summary::after{animation:none;display:none}}
+</style><style>.doc{margin:40px 0}.doc h2{font-size:26px;margin-bottom:14px}.doc h3{font-size:18px;margin:26px 0 8px}.doc p,.doc li{color:var(--ink-2);font-size:16px;line-height:1.65}.doc p{margin:10px 0}.doc ol,.doc ul{padding-left:24px;display:grid;gap:10px;margin:12px 0}.doc .cb{margin:14px 0}.doc pre{margin:0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:auto;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.doc pre code{background:none;padding:0;font-size:inherit}.doc .cp{margin-top:8px;height:36px;padding:0 14px;font-size:14px}.doc .note{border-left:3px solid var(--brand);padding:2px 0 2px 14px}</style></head><body><div class="blobs"></div><a class="skip" href="#main">Skip to content</a><header class="hdr"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BE8"/><stop offset="1" stop-color="#3A2FA8"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC94D"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#hb)"/><path d="M8 50C16 40 24 36 34 34M10 56C20 46 28 42 38 40M6 44C13 37 20 33 28 31" fill="none" stroke="#8FD0FF" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round"/><polygon points="40.0,12.0 44.3,23.0 56.2,23.7 47.0,31.3 50.0,42.8 40.0,36.4 30.0,42.8 33.0,31.3 23.8,23.7 35.7,23.0" fill="url(#hg)" stroke="#FFB020" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14" cy="14" r="1.4" fill="#fff" fill-opacity=".8"/><circle cx="52" cy="52" r="1.4" fill="#fff" fill-opacity=".8"/><circle cx="50" cy="12" r="1.1" fill="#fff" fill-opacity=".7"/></svg><span>fly-star<b>.edt-mcp</b></span></a><nav class="nav" aria-label="Menu"><a href="index.html#new">What&#x27;s new</a><a href="index.html#capabilities">Capabilities</a><a href="index.html#pricing">Pricing</a><a href="tools.html">Tools</a><a href="install.html">Install</a><a href="index.html#faq">FAQ</a></nav><div class="lang" role="group" aria-label="Language"><a href="../install.html" hreflang="ru" lang="ru">RU</a><span aria-current="true">EN</span></div></div></header><main id="main"><div class="wrap tp"><p><a href="index.html">&larr; Home</a></p><h1 style="margin-top:12px">Installing fly-star.edt-mcp 1.1.9</h1><p class="lead">Put the plugin into 1C:EDT, sign in, and connect an AI client. Every step can be checked by eye; at the end there is a ready prompt with which an AI installs the plugin itself.</p><p><a class="btn ghost" href="../assets/install-en.md" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> Download the guide (.md)</a></p><nav class="gnav" aria-label="Sections"><a href="#need">What you need</a><a href="#install">Installing the archive by hand</a><a href="#first">First start and sign-in</a><a href="#address">The server address and a check</a><a href="#clients">Connecting an AI client</a><a href="#ai">Let the AI install it</a><a href="#rules">Lines for the project&#x27;s CLAUDE.md</a><a href="#trouble">If it does not work</a></nav></div><div class="wrap"><section class="doc" id="need"><h2>What you need</h2><ul><li>1C:EDT version 2026.1 or 2026.2. The same archive installs on both.</li><li>No separate Java: it comes inside EDT.</li><li>The file <code>fly-star.edt-mcp-1.1.9.zip</code>. Do not unpack it.</li><li>Internet and a Google account: needed for sign-in and the licence check.</li><li>An AI client that speaks MCP over HTTP: Claude Code, Cursor, VS Code with Copilot, Cline, Antigravity and similar.</li></ul></section><section class="doc" id="install"><h2>Installing the archive by hand</h2><p>Save your work in EDT first. Then follow the steps. Item names are given as an English EDT shows them, the Russian ones in brackets.</p><ol><li>In the top menu open Help («Справка») → Install New Software... («Установить новое ПО...»).</li><li>Next to the Work with: («Работать с:») field press Add... («Добавить...»). The Add Repository («Добавить репозиторий») window opens.</li><li>In that window press Archive... («Архив...») and choose the file <code>fly-star.edt-mcp-1.1.9.zip</code>. Type any name in the Name field, for example <code>fly-star</code>. Press Add («Добавить»).</li><li>The list shows the category <code>fly-star.edt-mcp</code>. Tick it or the item <code>fly-star.edt-mcp (1C AI tools for EDT)</code> inside it. If the list is empty, clear Group items by category («Группировать элементы по категории»).</li><li>Press Next («Далее»). On the Install Details page press Next again, then Finish («Готово»).</li><li>The plugin is not signed, so on a first installation EDT asks about unsigned content (a window with the word Unsigned). Confirm the installation.</li><li>When EDT offers to restart, press Restart Now («Перезапустить»).</li></ol><p>Check: after the restart the top menu bar of EDT has an item <code>fly-star.edt-mcp</code>. If it is not there, the plugin did not install: go back to step 4 and look at what you ticked.</p></section><section class="doc" id="first"><h2>First start and sign-in</h2><p>The plugin server starts together with EDT by itself (that is the default), and the plugin window opens at start too.</p><h3>Signing in with Google</h3><ol><li>In the top menu choose <code>fly-star.edt-mcp</code> → &quot;Sign in with Google&quot;.</li><li>A browser opens. Choose your Google account and confirm.</li><li>The sign-in window in EDT closes by itself, there is no code to type. If the browser did not open by itself, the window shows an address and a code: open the address by hand and enter the code.</li></ol><p>A new account gets 200 gift calls: every call of a plugin tool spends one. The licence term and the call history show in the plugin window (menu <code>fly-star.edt-mcp</code> → &quot;Open the fly-star.edt-mcp window&quot;). While you are not signed in, and also when the gift and the subscription have run out, only two tools answer: <code>get_skill</code> and <code>self_status</code>.</p><h3>The status icon</h3><p>The status bar at the bottom of the EDT window carries the Fly Star icon. Green: the server listens and the licence is active. Red: the server is stopped, failed to start or is still starting; it also stays red while the licence is not active. The port is written beside it, and hovering the mouse shows a detailed status.</p><h3>Settings and the client address</h3><p>Window («Окно») → Preferences («Параметры») → <code>fly-star.edt-mcp</code>, the General («Общие») tab. It has the field &quot;MCP port:&quot;, the box &quot;Start the server when EDT opens&quot;, the buttons Start, Stop, Restart and the line &quot;Client address: ...&quot; with a copy button. Take the address from that line: if the default port is busy, it will be different.</p><p>EDT must be open with a project open in it: otherwise the AI sees nothing. With several EDT windows the client needs just one address: a call for a project that is open in another window is handed to that window by the server.</p></section><section class="doc" id="address"><h2>The server address and a check</h2><p>The default address is <code>http://localhost:12250/mcp</code>, Streamable HTTP. The server listens on this computer only. No token and no headers are needed.</p><p>To check that the server answers, in PowerShell:</p><div class="cb"><pre><code>curl.exe http://localhost:12250/health</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><p>An answer like <code>{&quot;status&quot;:&quot;ok&quot;,&quot;edt_version&quot;:&quot;...&quot;,&quot;phase&quot;:&quot;ready&quot;}</code> means the server works and the project is loaded. If <code>phase</code> is not <code>ready</code>, wait: EDT is still indexing the project.</p></section><section class="doc" id="clients"><h2>Connecting an AI client</h2><p>Pick your client and do only its block. The server name is <code>fly-star-edt-mcp</code> everywhere. If your port is not 12250, change it in the address. Restart the client after the setup.</p><h3>Claude Code</h3><p>One command in a terminal:</p><div class="cb"><pre><code>claude mcp add --transport http --scope user fly-star-edt-mcp http://localhost:12250/mcp</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><p>Check: <code>claude mcp list</code> shows <code>fly-star-edt-mcp</code> as connected.</p><h3>Cursor</h3><p>The file <code>.cursor/mcp.json</code> in the project root:</p><div class="cb"><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;fly-star-edt-mcp&quot;: {
+      &quot;url&quot;: &quot;http://localhost:12250/mcp&quot;
+    }
+  }
+}</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><p class="note">Do not write <code>&quot;type&quot;: &quot;sse&quot;</code>: the server speaks Streamable HTTP, and with <code>sse</code> Cursor cannot connect. Cursor does not load a new server until you approve it in the MCP settings.</p><h3>VS Code with GitHub Copilot</h3><p>The file <code>.vscode/mcp.json</code>:</p><div class="cb"><pre><code>{
+  &quot;servers&quot;: {
+    &quot;fly-star-edt-mcp&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;http://localhost:12250/mcp&quot;
+    }
+  }
+}</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><h3>Cline (VS Code extension)</h3><div class="cb"><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;fly-star-edt-mcp&quot;: {
+      &quot;type&quot;: &quot;streamableHttp&quot;,
+      &quot;url&quot;: &quot;http://localhost:12250/mcp&quot;
+    }
+  }
+}</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><h3>Antigravity</h3><div class="cb"><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;fly-star-edt-mcp&quot;: {
+      &quot;serverUrl&quot;: &quot;http://localhost:12250/mcp&quot;
+    }
+  }
+}</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><h3>Claude Desktop</h3><p>Claude Desktop does not take a local HTTP address directly. It needs the <code>mcp-remote</code> bridge (Node.js must be installed). In <code>claude_desktop_config.json</code>:</p><div class="cb"><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;fly-star-edt-mcp&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;mcp-remote&quot;, &quot;http://localhost:12250/mcp&quot;]
+    }
+  }
+}</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><h3>Another client</h3><p>Three things are needed: the address <code>http://localhost:12250/mcp</code>, the Streamable HTTP transport and no headers. Take the rest from the client&#x27;s documentation.</p></section><section class="doc" id="ai"><h2>Let the AI install it</h2><p>For an AI client that has a terminal (for example Claude Code). Open the client in any folder, put the archive <code>fly-star.edt-mcp-1.1.9.zip</code> anywhere and send the prompt below as the first message. With your consent the AI closes EDT, installs the plugin and connects itself.</p><p>Two things an AI cannot do, they are yours: close EDT (it will ask) and sign in with Google in the EDT window (it will wait). Restarting the client after the connection is also yours.</p><div class="cb"><pre><code>Install the fly-star.edt-mcp 1.1.9 plugin into my 1C:EDT and connect it to you. Work step by step and say briefly after each step what happened. If a step fails, stop and show me the command output; do not invent workarounds.
+
+What you need: a Windows PowerShell terminal and the archive file fly-star.edt-mcp-1.1.9.zip (do not unpack it). If you do not know the path of the archive, ask me.
+
+1. Find the EDT installation folder: the file 1cedtc.exe lies in it. Usually it is %LOCALAPPDATA%\1C\1cedtstart\installations\&lt;installation name&gt;\1cedt. If several folders fit, ask me which one to take. Check that 1cedtc.exe is there.
+2. Ask me to save my work and close EDT. Wait until I answer that it is closed. Never kill EDT processes by force.
+3. Install the plugin. Put in your own paths and run:
+   &amp; &quot;&lt;EDT folder&gt;\1cedtc.exe&quot; -nosplash -application org.eclipse.equinox.p2.director -repository &quot;jar:file:/C:/path/to/fly-star.edt-mcp-1.1.9.zip!/&quot; -installIU ru.aiedt.mcp.server.feature.feature.group -profileProperties org.eclipse.update.reconcile=true
+   The jar:file: at the start of the address and the !/ at the end are required; use forward slashes in the archive path. If the plugin is already in EDT (an older version), add -uninstallIU with the same name ru.aiedt.mcp.server.feature.feature.group before -installIU. Exit code 0 means success. If the command prints nothing for a whole minute, stop that one process by its id and run it again, adding right after 1cedtc.exe the key -vm &quot;&lt;JDK&gt;\bin\javaw.exe&quot; (the JDK is under C:\Program Files\1C\1CE\components; its major version equals the value of -Dosgi.requiredJavaVersion in the 1cedt.ini file next to 1cedtc.exe).
+4. Tell me: start EDT and open your project; the menu bar gets an item fly-star.edt-mcp; choose &quot;Sign in with Google&quot; in it and confirm the sign-in in the browser. I do this myself, you do not touch the sign-in window. Wait until I write that I am signed in and the project is open.
+5. Check that the server works: repeat curl.exe http://localhost:12250/health every 5 seconds for up to two minutes until the answer contains &quot;status&quot;:&quot;ok&quot; (the phase field must be ready). If my port is different, ask me which address the plugin settings show in the line &quot;Client address&quot;.
+6. Connect yourself to the server. Server name: fly-star-edt-mcp, address http://localhost:12250/mcp, transport Streamable HTTP, no headers and no token. If you are Claude Code, run: claude mcp add --transport http --scope user fly-star-edt-mcp http://localhost:12250/mcp. If you are Cursor, add to the file .cursor/mcp.json an entry fly-star-edt-mcp with the url field only (do not write the type field). If you are another client, add the entry to its MCP settings in the format that client uses, and if you are not sure of the format, ask me. Then tell me the client must be restarted, and wait.
+7. After the restart call the tool get_skill with no arguments and list briefly what you can do now. If the list holds only get_skill and self_status, I am not signed in or the calls have run out: tell me so. If the tool is missing or the call fails, call self_status and show me its answer in full.
+
+Rules: change nothing in my 1C project until I ask; never edit EDT project files (.mdo, .form, .dcs, .mxlx) by hand; do not print tokens or passwords if you meet any.</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><p>For reference, the manual command of step 3 of the prompt (for the very first installation):</p><div class="cb"><pre><code>&amp; &quot;&lt;EDT folder&gt;\1cedtc.exe&quot; -nosplash `
+  -application org.eclipse.equinox.p2.director `
+  -repository &quot;jar:file:/C:/path/to/fly-star.edt-mcp-1.1.9.zip!/&quot; `
+  -installIU ru.aiedt.mcp.server.feature.feature.group `
+  -profileProperties org.eclipse.update.reconcile=true</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div></section><section class="doc" id="rules"><h2>Lines for the project&#x27;s CLAUDE.md</h2><p>Add to the <code>CLAUDE.md</code> of your 1C project (or to the rules file of your client), so that the assistant works through the plugin every time:</p><div class="cb"><pre><code>## fly-star.edt-mcp
+- 1C:EDT must be open with the project. MCP server: http://localhost:12250/mcp (name fly-star-edt-mcp).
+- First call in a session: get_skill with no arguments.
+- Before a form, a report, a query or code: docs_lookup operation=library_get id=recipe-choose-approach.
+- Design: diagnostics operation=design_standard.
+- If a tool is not found or a call fails: self_status.
+- Never edit EDT project files (.mdo, .form, .dcs, .mxlx) by hand, only through the plugin tools.</code></pre><button class="btn ghost cp" type="button" data-copy data-done="Copied">Copy</button></div><p>The first call, <code>get_skill</code> with no arguments, returns a short overview of the tools and recipes, so the assistant learns what the plugin can do with no preparation. Details: <code>get_skill topic=guide</code> or <code>get_skill topic=&lt;tool name&gt;</code>.</p></section><section class="doc" id="trouble"><h2>If it does not work</h2><ul><li>The tool list holds only <code>get_skill</code> and <code>self_status</code>: you are not signed in or the calls have run out. Menu <code>fly-star.edt-mcp</code> → &quot;Sign in with Google&quot;, or the plugin window, which has the subscription.</li><li>The client does not see the server: is EDT open? Is the icon at the bottom green? Does <code>curl.exe http://localhost:12250/health</code> answer? Does the address in the client match the line &quot;Client address&quot; in the settings? Is the client restarted? In Cursor, is the server approved?</li><li>Port 12250 is busy with another program: in the plugin settings change &quot;MCP port&quot;, press Restart and write the same port into the client.</li><li>The icon is red with EDT open: hover the mouse over it and read the reason; if it speaks of the licence, sign in with Google. If the server is stopped, press Start in the plugin settings.</li><li>Nothing helped: call <code>self_status</code> (in the client, or ask the assistant) and send its answer to support. The support links are at the bottom of the page.</li></ul></section></div></main><footer><div class="wrap"><div><p>1C, 1C:Enterprise and 1C:EDT are trademarks of their owner. The product is independent and not affiliated with it.</p><p style="margin-top:8px">fly-star.edt-mcp 1.1.9</p></div><nav aria-label="Links"><a href="index.html#pricing">Pricing</a><a href="tools.html">Tools</a><a href="install.html">Install</a><a href="index.html#faq">FAQ</a><a href="#" data-a="em.t" data-b="eno_rats_ylf" onclick="var r=function(s){return s.split('').reverse().join('')};location.href='https://'+r(this.dataset.a)+'/'+r(this.dataset.b);return false">Support on Telegram</a></nav></div></footer><details class="sup"><summary aria-label="Support" title="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 11h.01M12 11h.01M16 11h.01"/></svg></summary><div class="sup-card"><h3>Support</h3><p>Write to us. We answer fastest on Telegram.</p><a href="#" data-a="em.t" data-b="eno_rats_ylf" onclick="var r=function(s){return s.split('').reverse().join('')};location.href='https://'+r(this.dataset.a)+'/'+r(this.dataset.b);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 4 3zM9 13l8-6"/></svg><b>Telegram</b></a><a href="#" data-a="zuratsgniylf" data-b="moc.liamg" onclick="var r=function(s){return s.split('').reverse().join('')};location.href='mailto:'+r(this.dataset.a)+String.fromCharCode(64)+r(this.dataset.b);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><b>E-mail</b></a></div></details><script>document.addEventListener('click',function(e){var b=e.target.closest('button[data-copy]');if(!b)return;var t=b.parentNode.querySelector('pre').innerText;var d=b.getAttribute('data-done'),o=b.textContent;var ok=function(){b.textContent=d;setTimeout(function(){b.textContent=o},1500)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok)}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});</script></body></html>
