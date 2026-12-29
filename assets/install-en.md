@@ -1,22 +1,24 @@
-# Installing fly-star.edt-mcp 1.1.9
+# Installing fly-star.edt-mcp 1.2.0
 
 Put the plugin into 1C:EDT, sign in, and connect an AI client. Every step can be checked by eye; at the end there is a ready prompt with which an AI installs the plugin itself.
 
 ## What you need
 
-- 1C:EDT version 2026.1 or 2026.2. The same archive installs on both.
+- 1C:EDT version 2026.1, 2026.2 or 2027.1. The same archive installs on all three.
 - No separate Java: it comes inside EDT.
-- The file `fly-star.edt-mcp-1.1.9.zip`. Do not unpack it.
+- The file `fly-star.edt-mcp-1.2.0.zip` from the releases page `https://github.com/FlyStarOne/1c-edt-mcp/releases`: it downloads with no GitHub account and no key. Do not unpack it.
 - Internet and a Google account: needed for sign-in and the licence check.
 - An AI client that speaks MCP over HTTP: Claude Code, Cursor, VS Code with Copilot, Cline, Antigravity and similar.
 
 ## Installing the archive by hand
 
+If the plugin is already installed, update it through the plugin update window and restart EDT: no key is needed. The steps below are for a first installation from the archive.
+
 Save your work in EDT first. Then follow the steps. Item names are given as an English EDT shows them, the Russian ones in brackets.
 
 1. In the top menu open Help («Справка») → Install New Software... («Установить новое ПО...»).
 2. Next to the Work with: («Работать с:») field press Add... («Добавить...»). The Add Repository («Добавить репозиторий») window opens.
-3. In that window press Archive... («Архив...») and choose the file `fly-star.edt-mcp-1.1.9.zip`. Type any name in the Name field, for example `fly-star`. Press Add («Добавить»).
+3. In that window press Archive... («Архив...») and choose the file `fly-star.edt-mcp-1.2.0.zip`. Type any name in the Name field, for example `fly-star`. Press Add («Добавить»).
 4. The list shows the category `fly-star.edt-mcp`. Tick it or the item `fly-star.edt-mcp (1C AI tools for EDT)` inside it. If the list is empty, clear Group items by category («Группировать элементы по категории»).
 5. Press Next («Далее»). On the Install Details page press Next again, then Finish («Готово»).
 6. The plugin is not signed, so on a first installation EDT asks about unsigned content (a window with the word Unsigned). Confirm the installation.
@@ -149,19 +151,19 @@ Three things are needed: the address `http://localhost:12250/mcp`, the Streamabl
 
 ## Let the AI install it
 
-For an AI client that has a terminal (for example Claude Code). Open the client in any folder, put the archive `fly-star.edt-mcp-1.1.9.zip` anywhere and send the prompt below as the first message. With your consent the AI closes EDT, installs the plugin and connects itself.
+For an AI client that has a terminal (for example Claude Code). Open the client in any folder, put the archive `fly-star.edt-mcp-1.2.0.zip` anywhere and send the prompt below as the first message. With your consent the AI closes EDT, installs the plugin and connects itself.
 
 Two things an AI cannot do, they are yours: close EDT (it will ask) and sign in with Google in the EDT window (it will wait). Restarting the client after the connection is also yours.
 
 ```
-Install the fly-star.edt-mcp 1.1.9 plugin into my 1C:EDT and connect it to you. Work step by step and say briefly after each step what happened. If a step fails, stop and show me the command output; do not invent workarounds.
+Install the fly-star.edt-mcp 1.2.0 plugin into my 1C:EDT and connect it to you. Work step by step and say briefly after each step what happened. If a step fails, stop and show me the command output; do not invent workarounds.
 
-What you need: a Windows PowerShell terminal and the archive file fly-star.edt-mcp-1.1.9.zip (do not unpack it). If you do not know the path of the archive, ask me.
+What you need: a Windows PowerShell terminal and the archive file fly-star.edt-mcp-1.2.0.zip (do not unpack it). The archive downloads from https://github.com/FlyStarOne/1c-edt-mcp/releases without a key. If you do not know the path of the archive, ask me.
 
 1. Find the EDT installation folder: the file 1cedtc.exe lies in it. Usually it is %LOCALAPPDATA%\1C\1cedtstart\installations\<installation name>\1cedt. If several folders fit, ask me which one to take. Check that 1cedtc.exe is there.
 2. Ask me to save my work and close EDT. Wait until I answer that it is closed. Never kill EDT processes by force.
 3. Install the plugin. Put in your own paths and run:
-   & "<EDT folder>\1cedtc.exe" -nosplash -application org.eclipse.equinox.p2.director -repository "jar:file:/C:/path/to/fly-star.edt-mcp-1.1.9.zip!/" -installIU ru.aiedt.mcp.server.feature.feature.group -profileProperties org.eclipse.update.reconcile=true
+   & "<EDT folder>\1cedtc.exe" -nosplash -application org.eclipse.equinox.p2.director -repository "jar:file:/C:/path/to/fly-star.edt-mcp-1.2.0.zip!/" -installIU ru.aiedt.mcp.server.feature.feature.group -profileProperties org.eclipse.update.reconcile=true
    The jar:file: at the start of the address and the !/ at the end are required; use forward slashes in the archive path. If the plugin is already in EDT (an older version), add -uninstallIU with the same name ru.aiedt.mcp.server.feature.feature.group before -installIU. Exit code 0 means success. If the command prints nothing for a whole minute, stop that one process by its id and run it again, adding right after 1cedtc.exe the key -vm "<JDK>\bin\javaw.exe" (the JDK is under C:\Program Files\1C\1CE\components; its major version equals the value of -Dosgi.requiredJavaVersion in the 1cedt.ini file next to 1cedtc.exe).
 4. Tell me: start EDT and open your project; the menu bar gets an item fly-star.edt-mcp; choose "Sign in with Google" in it and confirm the sign-in in the browser. I do this myself, you do not touch the sign-in window. Wait until I write that I am signed in and the project is open.
 5. Check that the server works: repeat curl.exe http://localhost:12250/health every 5 seconds for up to two minutes until the answer contains "status":"ok" (the phase field must be ready). If my port is different, ask me which address the plugin settings show in the line "Client address".
@@ -176,7 +178,7 @@ For reference, the manual command of step 3 of the prompt (for the very first in
 ```
 & "<EDT folder>\1cedtc.exe" -nosplash `
   -application org.eclipse.equinox.p2.director `
-  -repository "jar:file:/C:/path/to/fly-star.edt-mcp-1.1.9.zip!/" `
+  -repository "jar:file:/C:/path/to/fly-star.edt-mcp-1.2.0.zip!/" `
   -installIU ru.aiedt.mcp.server.feature.feature.group `
   -profileProperties org.eclipse.update.reconcile=true
 ```
